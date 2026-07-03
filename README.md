@@ -1,13 +1,23 @@
 # Alex — Prime Realty Property Assistant
 
-A RAG-powered real estate chatbot built with Botpress ADK. Alex helps users browse Prime Realty's property listings, answers FAQs about buying/renting, and books viewings — capturing lead details along the way.
+A RAG-powered real estate chatbot built with Botpress ADK. Alex helps users browse 
+Prime Realty's live property listings, answers FAQs about buying/renting, captures 
+leads, and automatically books viewings into Google Calendar.
 
-## How It Works
+[🔴 Live demo](https://cdn.botpress.cloud/webchat/v3.6/shareable.html?configUrl=https://files.bpcontent.cloud/2026/07/02/07/20260702071905-MQ4DVF2B.json)
 
-1. **Knowledge Base**: `src/knowledge/properties.md` (listings) and `src/knowledge/faq.md` (buying/renting process) are indexed for semantic search
-2. **Conversations**: When a user asks about properties or the process, the AI searches the knowledge base for relevant passages and never invents details
-3. **Lead capture**: The `bookViewing` tool (`src/actions/book-viewing.ts`) saves collected name/phone/preferences into `LeadsTable` (`src/tables/index.ts`) as soon as they're gathered
-4. **Citations**: Responses include references to the source documents used
+1. Live listings — fetches 21 updatable properties in real time from Google Sheets 
+   (`src/actions/fetch-properties.ts`). No redeploy needed when data changes (client can add, edit, or remove listings without touching the code).
+2. Knowledge base — `src/knowledge/faq.md` covers buying/renting process; 
+   responses are RAG-grounded and cited.
+3. Lead capture — `bookViewing` saves name/phone/preferences to LeadsTable.
+4. Calendar booking — `createCalendarEvent` (`src/actions/create-calendar-event.ts`) 
+   creates a Google Calendar event automatically on booking confirmation.
+
+## Features
+![Botpress ADK](https://img.shields.io/badge/Botpress-ADK-blue)
+![Google Sheets](https://img.shields.io/badge/Google-Sheets%20API-green)
+![Google Calendar](https://img.shields.io/badge/Google-Calendar%20API-orange)
 
 ## Getting Started
 
