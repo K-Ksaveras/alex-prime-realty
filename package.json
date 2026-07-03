@@ -1,0 +1,19 @@
+{
+  "name": "real-estate-bot",
+  "version": "1.0.0",
+  "description": "RAG-powered Q&A agent with knowledge base and source citations",
+  "type": "module",
+  "scripts": {
+    "dev": "adk dev",
+    "build": "adk build",
+    "deploy": "adk deploy"
+  },
+  "dependencies": {
+    "@botpress/evals": "^2.0.2",
+    "@botpress/runtime": "^2.0.2",
+    "googleapis": "^173.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}
